@@ -1,0 +1,3 @@
+## 2026-05-24 - Eager Loading Bottleneck in Hidden Tabs
+**Learning:** In applications using client-side routing where HTML content for all pages is served at once but hidden using CSS, media (like images) on hidden tabs is eagerly loaded by the browser immediately on the initial request. This causes performance degradation and unneeded bandwidth usage on page load.
+**Action:** When working on SPAs or tabbed UIs where content is hidden by default, identify media items within hidden containers and add the `loading="lazy"` attribute. This prevents the browser from downloading these assets until the user actually interacts with or navigates to the hidden tab.
