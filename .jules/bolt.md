@@ -1,0 +1,3 @@
+## 2024-05-24 - Client-side Routing Eager Loading Bottleneck
+**Learning:** The application uses client-side JavaScript routing to hide/show tabs. This means `index.php` renders all HTML content (including hidden sections and their nested media, like images and external API calls) on the initial page load. This causes a significant performance bottleneck as resources for non-visible tabs are loaded eagerly.
+**Action:** When working with client-side routed apps that render all tab HTML upfront, always add `loading="lazy"` to media elements (like `<img>` and external API calls) within hidden sections to defer loading until they become visible and prevent them from blocking the initial render.
