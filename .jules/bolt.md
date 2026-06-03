@@ -1,0 +1,3 @@
+## 2024-06-03 - Lazy Loading Images in Hidden Client-Side Routes
+**Learning:** The EcoLoop application uses a simple client-side router (`index.php` hides/shows `.page` elements). Because of this architecture, all HTML and its associated media are rendered eagerly on initial page load, even if they are in hidden tabs (like the Marketplace). This causes unnecessary network requests and slower initial load times.
+**Action:** Always add `loading="lazy"` to `<img>` tags or other media elements within sections of the page that are hidden on the initial load to defer loading until the user navigates to those tabs.
