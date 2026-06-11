@@ -1,0 +1,3 @@
+## 2024-05-19 - Eager Loading in Client-Side Routed Tabs
+**Learning:** In a single-page application structure where tabs are hidden via CSS (`display: none`) and controlled by client-side routing, the browser will still eagerly load all resources (like images and external API calls) present in the DOM for *all* tabs on the initial page load. This causes unnecessary network requests for content the user might never see.
+**Action:** Always add `loading="lazy"` to `<img>` tags and other resources (if supported) that reside within sections or tabs that are hidden by default to defer their loading until they become visible.
