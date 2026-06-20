@@ -1,0 +1,3 @@
+## 2024-06-11 - Mitigating Eager Loading in Client-Side Routed PHP Apps
+**Learning:** EcoLoop uses client-side JavaScript routing to hide/show tabs. This means `index.php` renders all HTML content (including hidden sections and their nested media, like QR codes and marketplace images) on the initial page load. This eager loading causes performance bottlenecks because the browser downloads media for tabs the user hasn't even clicked on.
+**Action:** Always add `loading="lazy"` to media elements (like images and external API calls) within hidden sections to defer their loading until they become visible via the client-side router.
