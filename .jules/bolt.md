@@ -1,0 +1,3 @@
+## 2024-06-23 - Eager Loading with Client-Side Routing
+**Learning:** EcoLoop uses client-side routing which renders all hidden tab content (like #marketplace) upfront on the initial page load. This causes eager loading of media assets (images, QR codes) within those hidden sections, degrading initial page load performance unnecessarily.
+**Action:** Always append `loading="lazy"` to `<img>` tags or other deferrable media elements within hidden application states/tabs to defer their asset loading until they actually become visible.
