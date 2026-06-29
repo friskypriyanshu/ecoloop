@@ -1,0 +1,3 @@
+## 2024-05-24 - Lazy Loading Eager HTML Content
+**Learning:** In a single-page architecture where a monolithic file (like `index.php`) pre-renders all tab content in the DOM and uses client-side JavaScript to toggle visibility (e.g., `display: none`), external resources (like API-driven QR codes or image lists) load immediately upon page initialization regardless of tab visibility. This eager loading blocks the initial page render.
+**Action:** Always append `loading="lazy"` to `<img>` tags and `<iframe>` elements that reside within hidden UI sections (tabs) to defer their network requests until the user explicitly navigates to those sections, significantly accelerating the Largest Contentful Paint (LCP).
